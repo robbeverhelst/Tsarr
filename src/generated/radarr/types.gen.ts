@@ -705,12 +705,37 @@ export type MediaCover = {
 
 export type MediaCoverTypes = 'unknown' | 'poster' | 'banner' | 'fanart' | 'screenshot' | 'headshot' | 'clearlogo';
 
+export type MediaInfoAudioStreamResource = {
+    language?: string | null;
+    codec?: string | null;
+    profile?: string | null;
+    bitrate?: number;
+    channels?: number;
+    channelPositions?: string | null;
+    title?: string | null;
+};
+
 export type MediaInfoResource = {
     id?: number;
+    /**
+     * @deprecated
+     */
     audioBitrate?: number;
+    /**
+     * @deprecated
+     */
     audioChannels?: number;
+    /**
+     * @deprecated
+     */
     audioCodec?: string | null;
+    /**
+     * @deprecated
+     */
     audioLanguages?: string | null;
+    /**
+     * @deprecated
+     */
     audioStreamCount?: number;
     videoBitDepth?: number;
     videoBitrate?: number;
@@ -721,7 +746,20 @@ export type MediaInfoResource = {
     resolution?: string | null;
     runTime?: string | null;
     scanType?: string | null;
+    /**
+     * @deprecated
+     */
     subtitles?: string | null;
+    audioStreams?: Array<MediaInfoAudioStreamResource> | null;
+    subtitleStreams?: Array<MediaInfoSubtitleStreamResource> | null;
+};
+
+export type MediaInfoSubtitleStreamResource = {
+    language?: string | null;
+    format?: string | null;
+    title?: string | null;
+    forced?: boolean | null;
+    hearingImpaired?: boolean | null;
 };
 
 export type MediaManagementConfigResource = {
@@ -1697,6 +1735,7 @@ export type GetLoginSsoData = {
     path?: never;
     query?: {
         returnUrl?: string;
+        rememberMe?: boolean;
     };
     url: '/login/sso';
 };
@@ -1719,7 +1758,7 @@ export type PostLoginData = {
     body?: {
         username?: string;
         password?: string;
-        rememberMe?: string;
+        rememberMe?: boolean;
     };
     path?: never;
     query?: {
