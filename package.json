@@ -160,7 +160,7 @@
     "refresh:specs": "bun run scripts/refresh-specs.ts",
     "generate:types": "bun run scripts/generate-type-exports.ts",
     "clean": "rm -rf src/generated && rm -rf dist",
-    "docs": "typedoc",
+    "docs": "typedoc && bun scripts/docs-canonical.ts",
     "docs:serve": "typedoc --serve",
     "release": "semantic-release",
     "release:dry": "semantic-release --dry-run",
