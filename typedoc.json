@@ -2,6 +2,7 @@
   "entryPoints": ["src/index.ts"],
   "out": "dist/docs",
   "name": "Tsarr Documentation",
+  "hostedBaseUrl": "https://tsarr.robbeverhelst.com/",
   "readme": "README.md",
   "projectDocuments": [
     "docs/cli-getting-started.md",
