@@ -1,3 +1,9 @@
+## [2.16.6](https://github.com/robbeverhelst/Tsarr/compare/v2.16.5...v2.16.6) (2026-12-04)
+
+### Bug Fixes
+
+* **docs:** a canonical on every docs page and a sitemap ([#327](https://github.com/robbeverhelst/Tsarr/issues/327)) ([3767137](https://github.com/robbeverhelst/Tsarr/commit/37671371651c96ad4dc6f78434ed6e522a07d64e))
+
 ## [2.16.5](https://github.com/robbeverhelst/Tsarr/compare/v2.16.4...v2.16.5) (2026-11-26)
 
 
