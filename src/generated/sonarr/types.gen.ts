@@ -1025,6 +1025,7 @@ export type ReleaseResource = {
     tvdbId?: number;
     tvRageId?: number;
     imdbId?: string | null;
+    tmdbId?: number;
     rejections?: Array<string> | null;
     publishDate?: string;
     commentUrl?: string | null;
@@ -1781,6 +1782,31 @@ export type GetLogoutData = {
     path?: never;
     query?: never;
     url: '/logout';
+};
+
+export type PostLogoutBackchannelData = {
+    body?: {
+        logout_token?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/logout/backchannel';
+};
+
+export type PostLogoutBackchannelErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+};
+
+export type PostLogoutBackchannelError = PostLogoutBackchannelErrors[keyof PostLogoutBackchannelErrors];
+
+export type PostLogoutBackchannelResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
 };
 
 export type GetApiV3AutotaggingData = {
