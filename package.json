@@ -23,7 +23,7 @@
     "semantic-release": "^26.0.3",
     "type-coverage": "^2.31.3",
     "typedoc": "^0.28.20",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "typescript": "^6.0.3"
   },
   "exports": {
