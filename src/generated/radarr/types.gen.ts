@@ -432,6 +432,7 @@ export type HostConfigResource = {
     oidcClientSecret?: string | null;
     oidcUserIdentifier?: string | null;
     oidcScopes?: string | null;
+    oidcProviderName?: string | null;
     logLevel?: string | null;
     logSizeLimit?: number;
     consoleLogLevel?: string | null;

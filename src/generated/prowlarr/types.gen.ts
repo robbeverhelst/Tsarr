@@ -224,6 +224,7 @@ export type HostConfigResource = {
     launchBrowser?: boolean;
     authenticationMethod?: AuthenticationType;
     authenticationRequired?: AuthenticationRequiredType;
+    allowedHosts?: string | null;
     analyticsEnabled?: boolean;
     username?: string | null;
     password?: string | null;
@@ -236,6 +237,7 @@ export type HostConfigResource = {
     sslCertPath?: string | null;
     sslCertPassword?: string | null;
     urlBase?: string | null;
+    trustedNetworks?: string | null;
     instanceName?: string | null;
     applicationUrl?: string | null;
     updateAutomatically?: boolean;
@@ -529,6 +531,7 @@ export type SystemResource = {
     isOsx?: boolean;
     isWindows?: boolean;
     isDocker?: boolean;
+    isContainerized?: boolean;
     mode?: RuntimeMode;
     branch?: string | null;
     databaseType?: DatabaseType;
