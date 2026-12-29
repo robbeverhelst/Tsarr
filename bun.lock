@@ -18,7 +18,7 @@
         "@types/bun": "^1.5.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "semantic-release": "^26.0.3",
-        "type-coverage": "^2.31.3",
+        "type-coverage": "^2.32.0",
         "typedoc": "^0.28.20",
         "typescript": "^6.0.3",
       },
@@ -649,9 +649,9 @@
 
     "tunnel": ["tunnel@0.0.6", "", {}, "sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg=="],
 
-    "type-coverage": ["type-coverage@2.31.3", "", { "dependencies": { "chalk": "4.1.2", "minimist": "1", "type-coverage-core": "^2.31.3" }, "bin": { "type-coverage": "bin/type-coverage" } }, "sha512-IGVv5XuPAEhiXfQStANlohoEectY9+elyKiHKPoPDtMvYt7QEkk0UOUMVNtbG1AiNImvdMZ2kJILx3AVsaIOyQ=="],
+    "type-coverage": ["type-coverage@2.32.0", "", { "dependencies": { "chalk": "4.1.2", "minimist": "1", "type-coverage-core": "^2.32.0" }, "bin": { "type-coverage": "bin/type-coverage" } }, "sha512-P52Sthf7varDCZuCww9T9lTNJNXVZQusZ3L3eJhrjs+6QAdD+znNiUShJCiPT7KiyBOYew4Pfu4kNZjOlGoNnQ=="],
 
-    "type-coverage-core": ["type-coverage-core@2.31.3", "", { "dependencies": { "minimatch": "6 || 7 || 8 || 9 || 10", "normalize-path": "3", "tslib": "1 || 2", "tsutils": "3" }, "peerDependencies": { "typescript": "2 || 3 || 4 || 5 || 6 || 7" } }, "sha512-zVtJx5WOq6UYtUdwyWkks45aD9iH6EoNqH+gL+FV7Y1Z8ekFq4eHVKXvS9y10yJR4254nHlCHNvesGFdhFPbQQ=="],
+    "type-coverage-core": ["type-coverage-core@2.32.0", "", { "dependencies": { "minimatch": "6 || 7 || 8 || 9 || 10", "normalize-path": "3", "tslib": "1 || 2", "tsutils": "3" }, "peerDependencies": { "typescript": "2 || 3 || 4 || 5 || 6 || 7" } }, "sha512-j4l3RuehAvVgNsvYtNhxMKb0AMjakJKZBhUsKIwwHkafZSMMqBSVZCFRUr1V2LRcDuA2v4lXH1KLmy6Xz6jFpg=="],
 
     "type-fest": ["type-fest@5.10.0", "", { "dependencies": { "tagged-tag": "^1.0.0" } }, "sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA=="],
 
