@@ -523,6 +523,7 @@ export type ImportListMoviesResource = {
     remotePoster?: string | null;
     year?: number;
     youTubeTrailerId?: string | null;
+    wikidataId?: string | null;
     studio?: string | null;
     runtime?: number;
     imdbId?: string | null;
@@ -911,6 +912,7 @@ export type MovieMetadata = {
     translations?: Array<MovieTranslation> | null;
     secondaryYear?: number | null;
     youTubeTrailerId?: string | null;
+    wikidataId?: string | null;
     studio?: string | null;
     originalTitle?: string | null;
     cleanOriginalTitle?: string | null;
@@ -942,6 +944,7 @@ export type MovieResource = {
     remotePoster?: string | null;
     year?: number;
     youTubeTrailerId?: string | null;
+    wikidataId?: string | null;
     studio?: string | null;
     path?: string | null;
     qualityProfileId?: number;
@@ -1548,6 +1551,7 @@ export type ImportListMoviesResourceWritable = {
     remotePoster?: string | null;
     year?: number;
     youTubeTrailerId?: string | null;
+    wikidataId?: string | null;
     studio?: string | null;
     runtime?: number;
     imdbId?: string | null;
@@ -1622,6 +1626,7 @@ export type MovieMetadataWritable = {
     translations?: Array<MovieTranslation> | null;
     secondaryYear?: number | null;
     youTubeTrailerId?: string | null;
+    wikidataId?: string | null;
     studio?: string | null;
     originalTitle?: string | null;
     cleanOriginalTitle?: string | null;
@@ -1782,6 +1787,31 @@ export type GetLogoutData = {
     path?: never;
     query?: never;
     url: '/logout';
+};
+
+export type PostLogoutBackchannelData = {
+    body?: {
+        logout_token?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/logout/backchannel';
+};
+
+export type PostLogoutBackchannelErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+};
+
+export type PostLogoutBackchannelError = PostLogoutBackchannelErrors[keyof PostLogoutBackchannelErrors];
+
+export type PostLogoutBackchannelResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
 };
 
 export type GetApiV3AutotaggingData = {
