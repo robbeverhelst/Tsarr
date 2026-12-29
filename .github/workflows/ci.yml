@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Lets refresh-specs.yml start CI on its bot PR: PRs opened with GITHUB_TOKEN don't trigger pull_request runs.
+  workflow_dispatch:
 
 # PR runs cancel the one they supersede; main runs are per commit, so no release or deploy is cut short.
 concurrency:

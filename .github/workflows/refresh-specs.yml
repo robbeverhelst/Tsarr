@@ -11,6 +11,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
 
     steps:
       - name: Checkout code
@@ -48,6 +49,7 @@ jobs:
           fi
 
       - name: Create refresh pull request
+        id: cpr
         if: steps.changed.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
@@ -67,3 +69,17 @@ jobs:
             - Bazarr refreshes only when a `BAZARR_OPENAPI_URL` secret is configured
           branch: chore/refresh-openapi-specs
           delete-branch: true
+
+      # A PR opened with GITHUB_TOKEN gets no pull_request CI run (GitHub blocks recursive runs).
+      # workflow_dispatch is the documented exception, and its check runs land on the PR head commit.
+      - name: Start CI on the refresh pull request
+        if: steps.changed.outputs.changed == 'true' && steps.cpr.outputs.pull-request-head-sha != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        # curl, not gh: the arc-tsarr runner image is not guaranteed to ship the gh CLI.
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/ci.yml/dispatches" \
+            -d '{"ref":"chore/refresh-openapi-specs"}'
